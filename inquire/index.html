@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get a Quote | The Basement Studio</title>
+<meta name="description" content="Send a short inquiry to The Basement Studio. Choose business, event, or session. No account required.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="canonical" href="https://thebasementstudio401.com/inquire">
+<meta property="og:url" content="https://thebasementstudio401.com/inquire">
+<meta property="og:title" content="Get a Quote | The Basement Studio">
+<meta property="og:image" content="https://thebasementstudio401.com/assets/logo-dark-bg.png">
+<link rel="icon" type="image/png" href="/assets/logo-dark-bg.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"The Basement Studio","url":"https://thebasementstudio401.com","email":"thebasementstudio401@gmail.com","telephone":"+14012008012","areaServed":["Rhode Island","Southern New England"],"sameAs":["https://www.instagram.com/thebasementstudio401/"]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="nav solid" id="nav">
+  <a class="nav-brand" href="/"><img src="/assets/logo-dark-bg.png" alt="The Basement Studio" width="120" height="34"></a>
+  <div class="nav-links">
+    <a href="/business">Business</a>
+    <a href="/events">Events</a>
+    <a href="/studio">Studio</a>
+    <a href="/work">Work</a>
+    <a href="/business-90">Business 90</a>
+  </div>
+  <div class="nav-cta">
+    <a class="btn btn-gold" href="#inquireForm">Get a Quote</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu"><span></span></button>
+  </div>
+</nav>
+<div class="nav-drawer" id="navDrawer">
+  <a href="/business">Business</a>
+  <a href="/events">Events</a>
+  <a href="/studio">Studio</a>
+  <a href="/work">Work</a>
+  <a href="/business-90">Business 90</a>
+</div>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <div class="kicker">Inquiry</div>
+    <h1>What do you need?</h1>
+    <p class="lede">Pick one path. Each form is short, and no account is required.</p>
+    <div class="intent-grid" id="intentPicker">
+      <a class="intent-card" href="/inquire?intent=business" data-intent="business"><strong>Business</strong><span>Paid content, social, ads, or a website</span></a>
+      <a class="intent-card" href="/inquire?intent=events" data-intent="events"><strong>Event</strong><span>Instant Event Media coverage</span></a>
+      <a class="intent-card" href="/inquire?intent=studio" data-intent="studio"><strong>Session</strong><span>Lifestyle or studio booking</span></a>
+    </div>
+    <p class="muted">Business 90 is a separate application: <a class="btn-text" href="/business-90">Apply to the quarterly cohort</a></p>
+  </div>
+</section>
+
+<section class="section-pad band" id="inquireForm">
+  <div class="wrap" style="max-width:720px;">
+    <div data-intent-form="business" hidden>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:18px;">Business inquiry</h2>
+      <form class="inquiry-form" novalidate>
+        <input type="hidden" name="intent" value="business">
+        <input type="hidden" name="source_page" data-source-page>
+        <input type="hidden" name="utm_source" data-utm="utm_source">
+        <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
+        <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
+        <div><label for="q-biz-name">Name</label><input id="q-biz-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="q-biz-business">Business name</label><input id="q-biz-business" name="business_name" type="text" autocomplete="organization" required></div>
+        <div><label for="q-biz-email">Email</label><input id="q-biz-email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="q-biz-phone">Phone</label><input id="q-biz-phone" name="phone" type="tel" autocomplete="tel"><p class="field-help">Email or phone is required.</p></div>
+        <div>
+          <label for="q-biz-need">What do you need?</label>
+          <select id="q-biz-need" name="need" required>
+            <option value="">Select one</option>
+            <option>Content</option>
+            <option>Social management</option>
+            <option>Ads</option>
+            <option>Website or landing page</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+        <div><label for="q-biz-ig">Instagram or website (optional)</label><input id="q-biz-ig" name="instagram_or_website" type="text"></div>
+        <button class="btn btn-gold btn-block" type="submit">Send business inquiry</button>
+        <p class="form-status" hidden></p>
+      </form>
+      <div class="form-success" hidden tabindex="-1">
+        <h3>Thanks, <span data-confirm-name></span>.</h3>
+        <p>We've got your request and will follow up using the contact details you provided.</p>
+      </div>
+    </div>
+
+    <div data-intent-form="events" hidden>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:18px;">Event inquiry</h2>
+      <form class="inquiry-form" novalidate>
+        <input type="hidden" name="intent" value="events">
+        <input type="hidden" name="source_page" data-source-page>
+        <input type="hidden" name="utm_source" data-utm="utm_source">
+        <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
+        <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
+        <div><label for="q-ev-name">Name</label><input id="q-ev-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="q-ev-email">Email</label><input id="q-ev-email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="q-ev-phone">Phone</label><input id="q-ev-phone" name="phone" type="tel" autocomplete="tel"><p class="field-help">Email or phone is required.</p></div>
+        <div>
+          <label for="q-ev-type">Event type</label>
+          <select id="q-ev-type" name="event_type" required>
+            <option value="">Select one</option>
+            <option>Sports</option><option>Corporate</option><option>Wedding</option>
+            <option>Birthday</option><option>Graduation</option><option>School Event</option>
+            <option>Community</option><option>Festival / Concert</option><option>Nightlife</option>
+            <option>Brand Event</option><option>Private Event</option><option>Other</option>
+          </select>
+        </div>
+        <div><label for="q-ev-date">Event date</label><input id="q-ev-date" name="event_date" type="date" required></div>
+        <div><label for="q-ev-location">Location (optional)</label><input id="q-ev-location" name="location" type="text"></div>
+        <button class="btn btn-gold btn-block" type="submit">Send event inquiry</button>
+        <p class="form-status" hidden></p>
+      </form>
+      <div class="form-success" hidden tabindex="-1">
+        <h3>Thanks, <span data-confirm-name></span>.</h3>
+        <p>We've got your request and will follow up using the contact details you provided.</p>
+      </div>
+    </div>
+
+    <div data-intent-form="studio" hidden>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:18px;">Session inquiry</h2>
+      <form class="inquiry-form" novalidate>
+        <input type="hidden" name="intent" value="studio">
+        <input type="hidden" name="source_page" data-source-page>
+        <input type="hidden" name="utm_source" data-utm="utm_source">
+        <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
+        <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
+        <div><label for="q-st-name">Name</label><input id="q-st-name" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="q-st-email">Email</label><input id="q-st-email" name="email" type="email" autocomplete="email"></div>
+        <div><label for="q-st-phone">Phone</label><input id="q-st-phone" name="phone" type="tel" autocomplete="tel"><p class="field-help">Email or phone is required.</p></div>
+        <div>
+          <label for="q-st-type">Session type</label>
+          <select id="q-st-type" name="session_type" required>
+            <option value="">Select one</option>
+            <option>Lifestyle / personal branding</option>
+            <option>Family</option>
+            <option>Couples</option>
+            <option>Fitness</option>
+            <option>Studio portraits / headshots</option>
+            <option>Product</option>
+            <option>Fashion</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div><label for="q-st-date">Preferred date (optional)</label><input id="q-st-date" name="preferred_date" type="date"></div>
+        <button class="btn btn-gold btn-block" type="submit">Send session inquiry</button>
+        <p class="form-status" hidden></p>
+      </form>
+      <div class="form-success" hidden tabindex="-1">
+        <h3>Thanks, <span data-confirm-name></span>.</h3>
+        <p>We've got your request and will follow up using the contact details you provided.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="/assets/logo-dark-bg.png" alt="The Basement Studio" width="110" height="32"></div>
+        <p class="muted">Providence, RI. Serving Rhode Island and Southern New England.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="/">Home</a>
+        <a href="/business">Business</a>
+        <a href="/events">Events</a>
+        <a href="/studio">Studio</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a>
+        <a href="tel:+14012008012">(401) 200-8012</a>
+        <a href="https://www.instagram.com/thebasementstudio401/" target="_blank" rel="noopener">@thebasementstudio401</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© The Basement Studio — Providence, RI.</div>
+  </div>
+</footer>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/forms.js"></script>
+</body>
+</html>
