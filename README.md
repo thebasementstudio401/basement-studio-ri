@@ -8,19 +8,22 @@ This branch is for Founder review. Do not switch DNS or deploy production until 
 
 | Route | Purpose |
 |---|---|
-| `/` | Homepage router |
-| `/business` | Direct paid business services |
+| `/` | Homepage |
+| `/businesses` | Business services and digital solutions |
+| `/creators` | Creator content |
+| `/individuals` | Portrait and personal sessions |
 | `/events` | EMOD event media |
-| `/studio` | Lifestyle and studio sessions |
-| `/work` | Portfolio |
-| `/inquire` | Intent picker and short forms |
+| `/about` | Studio and founder |
+| `/careers` | Future project roles |
+| `/inquire` | Intake hub |
 | `/api/inquiry` | Serverless inquiry endpoint |
 
-Creator Partnerships are not part of the client-facing forms.
+`/business` redirects to `/businesses`. `/studio` redirects to `/individuals`.
 
 ## Local preview
 
 ```bash
+npm run build
 npm run dev
 ```
 
@@ -39,10 +42,3 @@ Set at least one destination in the Vercel project environment. No secrets are s
 - `RESEND_API_KEY`, `INQUIRY_NOTIFY_EMAIL`, `INQUIRY_FROM_EMAIL` — optional email delivery
 
 If none of those are set on Vercel, `/api/inquiry` returns an error and the form asks the visitor to email or call instead of silently dropping the lead.
-
-## Review notes
-
-- Placeholder testimonial and logo boxes were removed. No replacement quotes, logos, stats, or prices were invented.
-- Instagram links use `https://www.instagram.com/thebasementstudio401/`.
-- High Motor Bar & Grille is linked as a live site. Restaurant reviews are not reused as TBS testimonials.
-- Existing CloudFront media URLs are unchanged. Loading uses `preload="metadata"`, lazy-loaded images, and a poster fallback for reduced motion.

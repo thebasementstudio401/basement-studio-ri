@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/business", "destination": "/businesses", "permanent": true },
+    { "source": "/studio", "destination": "/individuals", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",

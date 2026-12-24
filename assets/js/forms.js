@@ -3,16 +3,10 @@
     return form.querySelector(sel);
   }
 
-  function contactValue(form) {
-    var email = (qs(form, '[name="email"]') || {}).value || "";
-    var phone = (qs(form, '[name="phone"]') || {}).value || "";
-    return { email: email.trim(), phone: phone.trim() };
-  }
-
   function showStatus(form, message, kind) {
     var status = qs(form, ".form-status");
     if (!status) return;
-    status.hidden = false;
+    status.hidden = !message;
     status.textContent = message;
     status.className = "form-status " + (kind || "");
   }
@@ -31,15 +25,7 @@
       showStatus(form, "", "");
 
       var honeypot = qs(form, '[name="fax_number"]');
-      if (honeypot && honeypot.value) {
-        return;
-      }
-
-      var contact = contactValue(form);
-      if (!contact.email && !contact.phone) {
-        showStatus(form, "Please add an email or a phone number so we can reply.", "error");
-        return;
-      }
+      if (honeypot && honeypot.value) return;
 
       if (!form.checkValidity()) {
         form.reportValidity();
@@ -66,10 +52,12 @@
         }
 
         if (!response.ok || !data.ok) {
-          var fallback =
+          showStatus(
+            form,
             data.error ||
-            "We couldn't send this automatically. Email thebasementstudio401@gmail.com or call (401) 200-8012.";
-          showStatus(form, fallback, "error");
+              "We couldn't send this automatically. Email thebasementstudio401@gmail.com or call 401-200-8012.",
+            "error"
+          );
           setBusy(form, false);
           return;
         }
@@ -87,7 +75,7 @@
       } catch (err) {
         showStatus(
           form,
-          "We couldn't send this automatically. Email thebasementstudio401@gmail.com or call (401) 200-8012.",
+          "We couldn't send this automatically. Email thebasementstudio401@gmail.com or call 401-200-8012.",
           "error"
         );
         setBusy(form, false);
@@ -99,6 +87,8 @@
   if (picker) {
     var params = new URLSearchParams(window.location.search);
     var requested = params.get("intent");
+    if (requested === "events") requested = "event";
+    if (requested === "studio") requested = "individual";
     var forms = document.querySelectorAll("[data-intent-form]");
     function activate(intent) {
       forms.forEach(function (block) {
@@ -118,6 +108,8 @@
     });
     if (requested && document.querySelector('[data-intent-form="' + requested + '"]')) {
       activate(requested);
+    } else {
+      activate("business");
     }
   }
 })();

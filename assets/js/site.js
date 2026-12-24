@@ -1,16 +1,7 @@
 (function () {
-  var nav = document.getElementById("nav");
   var toggle = document.getElementById("navToggle");
   var drawer = document.getElementById("navDrawer");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function onScroll() {
-    if (!nav) return;
-    if (window.scrollY > 24) nav.classList.add("scrolled");
-    else nav.classList.remove("scrolled");
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
   if (toggle && drawer) {
     toggle.addEventListener("click", function () {
@@ -47,4 +38,7 @@
   document.querySelectorAll("[data-source-page]").forEach(function (input) {
     input.value = window.location.pathname + window.location.search;
   });
+
+  var year = document.querySelector("[data-year]");
+  if (year) year.textContent = "2026";
 })();

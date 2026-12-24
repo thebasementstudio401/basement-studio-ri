@@ -10,40 +10,55 @@ function assert(condition, message) {
 const validBusiness = {
   intent: "business",
   name: "Alex Rivera",
-  business_name: "Rivera Fitness",
   email: "alex@example.com",
-  need: "Content",
+  business_industry: "Fitness",
+  need: "Brand photography",
+  goal_timeline: "Spring campaign",
 };
 
 assert(validateInquiry(validBusiness).ok, "valid business inquiry should pass");
-assert(!validateInquiry({ ...validBusiness, email: "", phone: "" }).ok, "contact method required");
+assert(!validateInquiry({ ...validBusiness, email: "" }).ok, "email required");
 assert(!validateInquiry({ ...validBusiness, fax_number: "bot" }).ok, "honeypot should fail");
-assert(!validateInquiry({ ...validBusiness, intent: "creator" }).ok, "creator intent is not accepted");
 assert(!validateInquiry({ ...validBusiness, intent: "business_90" }).ok, "retired cohort intent is not accepted");
 assert(
   validateInquiry({
-    intent: "events",
-    name: "Sam",
-    phone: "4012008012",
-    event_type: "Wedding",
-    event_date: "2026-06-01",
+    intent: "creator",
+    name: "Riley",
+    email: "riley@example.com",
+    platform_handle: "@riley",
+    focus: "Starter",
   }).ok,
-  "event inquiry should pass"
+  "creator inquiry should pass"
 );
 assert(
   validateInquiry({
-    intent: "studio",
+    intent: "individual",
     name: "Jordan",
     email: "jordan@example.com",
-    session_type: "Family",
+    session_type: "Mini shoots",
   }).ok,
-  "studio inquiry should pass"
+  "individual inquiry should pass"
 );
+assert(
+  validateInquiry({
+    intent: "event",
+    name: "Sam",
+    email: "sam@example.com",
+    event_type: "Wedding",
+    date_city: "June 1, Providence",
+    services_needed: "Instant Gallery",
+  }).ok,
+  "event inquiry should pass"
+);
+
 process.env.INQUIRY_DEV_ACCEPT = "1";
 const handled = await handleInquiryRequest("POST", validBusiness);
 assert(handled.status === 200 && handled.payload.ok, "handler should accept a valid local inquiry");
 
 const rejected = await handleInquiryRequest("GET", {});
 assert(rejected.status === 405, "GET should be rejected");
+
+const retired = await handleInquiryRequest("POST", { ...validBusiness, intent: "business_90" });
+assert(retired.status === 400, "handler should reject business_90");
 
 console.log("inquiry tests passed");
