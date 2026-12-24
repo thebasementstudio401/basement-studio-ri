@@ -18,7 +18,7 @@ This branch is for preview review. Do not merge, switch DNS, or treat a preview 
 | `/inquire` | Intake hub |
 | `/api/inquiry` | Serverless inquiry endpoint |
 
-`/business` redirects to `/businesses`. `/studio` redirects to `/individuals`.
+`/business` and `/services` redirect to `/businesses`. `/studio` redirects to `/individuals`. `/contact` redirects to `/inquire`.
 
 ## Local preview
 

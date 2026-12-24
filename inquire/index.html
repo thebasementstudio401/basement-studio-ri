@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/assets/logo-dark-bg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Basement Studio","url":"https://thebasementstudio401.com","email":"thebasementstudio401@gmail.com","telephone":"+14012008012","areaServed":["Rhode Island","Southern New England"],"sameAs":["https://www.instagram.com/thebasementstudio401/"]}
@@ -53,7 +53,7 @@
     </div>
   </div>
 </header>
-<div class="nav-drawer" id="navDrawer">
+<div class="nav-drawer" id="navDrawer" aria-label="Mobile">
     <a href="/businesses">Businesses</a>
     <a href="/creators">Creators</a>
     <a href="/individuals">Individuals</a>
@@ -64,6 +64,7 @@
 </div>
 <main id="main">
 <section class="page-hero">
+  <div class="viewfinder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
     <p class="eyebrow">Start a project</p>
     <h1>What are you building?</h1>
@@ -73,9 +74,6 @@
         <a class="intent-card" href="/inquire?intent=business" data-intent="business"><strong>Business</strong><span>Brand, content or digital work for your business</span></a>
         <a class="intent-card" href="/inquire?intent=event" data-intent="event"><strong>Event / EMOD</strong><span>Event media and Instant Galleries</span></a>
         <a class="intent-card" href="/inquire?intent=individual" data-intent="individual"><strong>Individual Session</strong><span>Portraits, family and personal sessions</span></a>
-      </div>
-      <div class="creator-split">
-        <p class="note">Creator collaborations</p>
         <a class="intent-card" href="/inquire?intent=creator" data-intent="creator"><strong>Creator</strong><span>Shoots, reels or creator collaborations</span></a>
       </div>
     </div>
@@ -83,7 +81,7 @@
 </section>
 <section class="section inquiry" id="inquireForm">
   <div class="wrap" style="max-width:720px;">
-    <div data-intent-form="business"><form class="inquiry-form" novalidate>
+    <div class="form-panel" data-intent-form="business"><form class="inquiry-form" novalidate>
         <input type="hidden" name="intent" value="business">
         <input type="hidden" name="pipeline_tag" value="DIRECT_PAID_BUSINESS">
         <input type="hidden" name="form_started_at" value="">
@@ -92,28 +90,24 @@
         <input type="hidden" name="utm_medium" data-utm="utm_medium">
         <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
         <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
-        <div><label for="biz-name">Your name*</label><input id="biz-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="biz-business">Business name</label><input id="biz-business" name="business_industry" type="text" autocomplete="organization"></div>
-        <div><label for="biz-email">Email*</label><input id="biz-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div><label for="biz-phone">Phone (optional)</label><input id="biz-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div><label for="biz-need">What are you looking to grow right now?*</label>
-          <select id="biz-need" name="need" required>
+        <div class="field"><label for="biz-name">Your name*</label><input id="biz-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="biz-business">Business name</label><input id="biz-business" name="business_industry" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="biz-email">Email*</label><input id="biz-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="biz-phone">Phone (optional)</label><input id="biz-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="biz-need">What are you looking to grow right now?*</label><select id="biz-need" name="need" required>
             <option value="">Select one</option>
             <option>Consistent monthly photo &amp; video</option>
             <option>Launch / expansion campaign</option>
             <option>Brand &amp; team visuals</option>
             <option>Not sure yet — let's talk</option>
-          </select>
-        </div>
-        <div><label for="biz-timeline">Target timeline (optional)</label>
-          <select id="biz-timeline" name="target_timeline">
+          </select></div>
+        <div class="field"><label for="biz-timeline">Target timeline (optional)</label><select id="biz-timeline" name="target_timeline">
             <option value="">Select one</option>
             <option>This month</option>
             <option>Next 1–3 months</option>
             <option>Planning ahead</option>
-          </select>
-        </div>
-        <div><label for="biz-goal">Quick note or website/Instagram link (optional)</label><textarea id="biz-goal" name="goal_timeline"></textarea></div>
+          </select></div>
+        <div class="field"><label for="biz-goal">Quick note or website/Instagram link (optional)</label><textarea id="biz-goal" name="goal_timeline"></textarea></div>
         <p class="form-help">Required fields are marked *. No account needed. We'll reply by email.</p>
         <button class="btn btn-dark btn-block" type="submit">Start a Business Conversation</button>
         <p class="form-help">Prefer to talk? Email <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a> or call <a href="tel:+14012008012">401-200-8012</a>.</p>
@@ -124,7 +118,7 @@
           <p>Your confirmation number is <strong data-confirm-id></strong>. We'll reply by email.</p>
           <p data-confirm-next></p>
         </div></div>
-    <div data-intent-form="event" hidden><form class="inquiry-form" novalidate>
+    <div class="form-panel" data-intent-form="event" hidden><form class="inquiry-form" novalidate>
         <input type="hidden" name="intent" value="event">
         <input type="hidden" name="pipeline_tag" value="EMOD_EVENT">
         <input type="hidden" name="form_started_at" value="">
@@ -133,29 +127,25 @@
         <input type="hidden" name="utm_medium" data-utm="utm_medium">
         <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
         <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
-        <div><label for="ev-name">Your name*</label><input id="ev-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="ev-org">Organization (optional)</label><input id="ev-org" name="organization" type="text" autocomplete="organization"></div>
-        <div><label for="ev-email">Email*</label><input id="ev-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div><label for="ev-phone">Phone (optional)</label><input id="ev-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div><label for="ev-date">Event date (optional)</label><input id="ev-date" name="event_date" type="date"></div>
-        <div><label for="ev-city">Event date and city/venue*</label><input id="ev-city" name="date_city" type="text" required></div>
-        <div><label for="ev-attendance">Estimated attendance (optional)</label>
-          <select id="ev-attendance" name="attendance">
+        <div class="field"><label for="ev-name">Your name*</label><input id="ev-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="ev-org">Organization (optional)</label><input id="ev-org" name="organization" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="ev-email">Email*</label><input id="ev-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="ev-phone">Phone (optional)</label><input id="ev-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="ev-date">Event date (optional)</label><input id="ev-date" name="event_date" type="date"></div>
+        <div class="field"><label for="ev-city">Event date and city/venue*</label><input id="ev-city" name="date_city" type="text" required></div>
+        <div class="field"><label for="ev-attendance">Estimated attendance (optional)</label><select id="ev-attendance" name="attendance">
             <option value="">Select one</option>
             <option>Under 150</option>
             <option>150–500</option>
             <option>500+</option>
-          </select>
-        </div>
-        <div><label for="ev-services">Coverage interest*</label>
-          <select id="ev-services" name="services_needed" required>
+          </select></div>
+        <div class="field"><label for="ev-services">Coverage interest*</label><select id="ev-services" name="services_needed" required>
             <option value="">Select one</option>
             <option>Instant QR Photo Gallery</option>
             <option>Event Recap Video</option>
             <option>Both</option>
-          </select>
-        </div>
-        <div><label for="ev-notes">Anything else we should know? (optional)</label><textarea id="ev-notes" name="notes"></textarea></div>
+          </select></div>
+        <div class="field"><label for="ev-notes">Anything else we should know? (optional)</label><textarea id="ev-notes" name="notes"></textarea></div>
         <p class="form-help">Required fields are marked *. No account needed. We'll reply by email.</p>
         <button class="btn btn-dark btn-block" type="submit">Check Event Availability</button>
         <p class="form-help">Prefer to talk? Email <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a> or call <a href="tel:+14012008012">401-200-8012</a>.</p>
@@ -166,7 +156,7 @@
           <p>Your confirmation number is <strong data-confirm-id></strong>. We'll reply by email.</p>
           <p data-confirm-next></p>
         </div></div>
-    <div data-intent-form="individual" hidden><form class="inquiry-form" novalidate>
+    <div class="form-panel" data-intent-form="individual" hidden><form class="inquiry-form" novalidate>
         <input type="hidden" name="intent" value="individual">
         <input type="hidden" name="pipeline_tag" value="INDIVIDUAL_PORTRAIT">
         <input type="hidden" name="form_started_at" value="">
@@ -175,26 +165,22 @@
         <input type="hidden" name="utm_medium" data-utm="utm_medium">
         <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
         <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
-        <div><label for="in-name">Your name*</label><input id="in-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="in-email">Email*</label><input id="in-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div><label for="in-phone">Phone (optional)</label><input id="in-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
-        <div><label for="in-session">What kind of session are you dreaming up?*</label>
-          <select id="in-session" name="session_type" required>
+        <div class="field"><label for="in-name">Your name*</label><input id="in-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="in-email">Email*</label><input id="in-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="in-phone">Phone (optional)</label><input id="in-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="in-session">What kind of session are you dreaming up?*</label><select id="in-session" name="session_type" required>
             <option value="">Select one</option>
             <option>Personal / milestone portraits</option>
             <option>Family / couple</option>
             <option>Headshots / personal brand</option>
             <option>Something else</option>
-          </select>
-        </div>
-        <div><label for="in-timing">Preferred timeframe (optional)</label>
-          <select id="in-timing" name="preferred_timing">
+          </select></div>
+        <div class="field"><label for="in-timing">Preferred timeframe (optional)</label><select id="in-timing" name="preferred_timing">
             <option value="">Select one</option>
             <option>Next few weeks</option>
             <option>Next 1–2 months</option>
             <option>Just exploring</option>
-          </select>
-        </div>
+          </select></div>
         <p class="form-help">Required fields are marked *. No account needed. We'll reply by email.</p>
         <button class="btn btn-dark btn-block" type="submit">Send session inquiry</button>
         <p class="form-help">Prefer to talk? Email <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a> or call <a href="tel:+14012008012">401-200-8012</a>.</p>
@@ -205,7 +191,7 @@
           <p>Your confirmation number is <strong data-confirm-id></strong>. We'll reply by email.</p>
           <p data-confirm-next></p>
         </div></div>
-    <div data-intent-form="creator" hidden><form class="inquiry-form" novalidate>
+    <div class="form-panel" data-intent-form="creator" hidden><form class="inquiry-form" novalidate>
         <input type="hidden" name="intent" value="creator">
         <input type="hidden" name="pipeline_tag" value="CREATOR_PARTNERSHIP">
         <input type="hidden" name="form_started_at" value="">
@@ -214,18 +200,16 @@
         <input type="hidden" name="utm_medium" data-utm="utm_medium">
         <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
         <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
-        <div><label for="cr-name">Your name*</label><input id="cr-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="cr-email">Email*</label><input id="cr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div><label for="cr-handle">Primary platform and handle / link (optional)</label><input id="cr-handle" name="platform_handle" type="text"></div>
-        <div><label for="cr-focus">What are you looking to create or collaborate on?*</label>
-          <select id="cr-focus" name="focus" required>
+        <div class="field"><label for="cr-name">Your name*</label><input id="cr-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="cr-email">Email*</label><input id="cr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="cr-handle">Primary platform and handle / link (optional)</label><input id="cr-handle" name="platform_handle" type="text"></div>
+        <div class="field"><label for="cr-focus">What are you looking to create or collaborate on?*</label><select id="cr-focus" name="focus" required>
             <option value="">Select one</option>
             <option>Studio rental / session</option>
             <option>Brand &amp; content collaboration</option>
             <option>Podcast / video production</option>
-          </select>
-        </div>
-        <div><label for="cr-brief">One-line note (optional)</label><textarea id="cr-brief" name="brief_timeline"></textarea></div>
+          </select></div>
+        <div class="field"><label for="cr-brief">One-line note (optional)</label><textarea id="cr-brief" name="brief_timeline"></textarea></div>
         <p class="form-help">Required fields are marked *. No account needed. We'll reply by email.</p>
         <button class="btn btn-dark btn-block" type="submit">Send creator inquiry</button>
         <p class="form-help">Prefer to talk? Email <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a> or call <a href="tel:+14012008012">401-200-8012</a>.</p>
@@ -257,7 +241,8 @@
   <text x="114" y="48" fill="#f7f6f2" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">SEMENT</text>
   <text x="80" y="64" fill="#ffd42c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="3.4">STUDIO</text>
 </svg></a>
-      <p style="margin-top:14px;color:var(--muted);">The Basement Studio · Creative media and digital growth · Providence, Rhode Island</p>
+      <p class="foot-kicker">Rhode Island &amp; Southern New England</p>
+      <p>The Basement Studio · Creative media and digital growth for businesses, creators and everyday people.</p>
     </div>
     <div>
       <a href="/businesses">Businesses</a>

@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/assets/logo-dark-bg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Basement Studio","url":"https://thebasementstudio401.com","email":"thebasementstudio401@gmail.com","telephone":"+14012008012","areaServed":["Rhode Island","Southern New England"],"sameAs":["https://www.instagram.com/thebasementstudio401/"]}
@@ -53,33 +53,36 @@
     </div>
   </div>
 </header>
-<div class="nav-drawer" id="navDrawer">
+<div class="nav-drawer" id="navDrawer" aria-label="Mobile">
     <a href="/businesses">Businesses</a>
     <a href="/creators">Creators</a>
     <a href="/individuals">Individuals</a>
     <a href="/events">Events</a>
     <a href="/about">About</a>
-    <a href="/careers">Careers</a>
+    <a href="/careers" aria-current="page">Careers</a>
     <a class="btn btn-primary" href="/inquire">Start a project</a>
 </div>
 <main id="main">
 <section class="page-hero">
+  <div class="viewfinder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
     <p class="eyebrow">Careers · Rhode Island</p>
     <h1>Make good work. Together.</h1>
     <p class="lede">We don't have confirmed openings right now, but we're always glad to meet talented local creatives. If one of these areas fits your skills, share your portfolio and we'll keep you in mind for future projects.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mailto:thebasementstudio401@gmail.com?subject=Portfolio">Share your portfolio</a>
+    </div>
   </div>
 </section>
 <section class="section paper">
   <div class="wrap">
+    <p class="eyebrow">Future project roles</p>
+    <h2>Where extra hands help most.</h2>
     <div class="role-grid">
-      <article class="card"><h3>Event Photographer / Second Shooter</h3><p>Event coverage support for photography days.</p></article>
-      <article class="card"><h3>Videographer / Camera Operator</h3><p>Camera work for films, recaps and content days.</p></article>
-      <article class="card"><h3>Photo &amp; Short-Form Video Editor</h3><p>Editing for photo sets and short-form video.</p></article>
-      <article class="card"><h3>Instant Gallery Assistant</h3><p>On-site help with Instant Gallery setup and guest flow.</p></article>
-    </div>
-    <div class="hero-actions">
-      <a class="btn btn-dark" href="mailto:thebasementstudio401@gmail.com?subject=Portfolio">Share your portfolio</a>
+      <article class="card reveal"><h3>Event Photographer / Second Shooter</h3><p>Event coverage support for photography days.</p></article>
+      <article class="card reveal"><h3>Videographer / Camera Operator</h3><p>Camera work for films, recaps and content days.</p></article>
+      <article class="card reveal"><h3>Photo &amp; Short-Form Video Editor</h3><p>Editing for photo sets and short-form video.</p></article>
+      <article class="card reveal"><h3>Instant Gallery Assistant</h3><p>On-site help with Instant Gallery setup and guest flow.</p></article>
     </div>
     <p class="note">If the email button doesn't open, write to <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a> with the subject "Portfolio" and a link to your work.</p>
   </div>
@@ -103,7 +106,8 @@
   <text x="114" y="48" fill="#f7f6f2" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">SEMENT</text>
   <text x="80" y="64" fill="#ffd42c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="3.4">STUDIO</text>
 </svg></a>
-      <p style="margin-top:14px;color:var(--muted);">The Basement Studio · Creative media and digital growth · Providence, Rhode Island</p>
+      <p class="foot-kicker">Rhode Island &amp; Southern New England</p>
+      <p>The Basement Studio · Creative media and digital growth for businesses, creators and everyday people.</p>
     </div>
     <div>
       <a href="/businesses">Businesses</a>

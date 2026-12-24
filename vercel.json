@@ -4,7 +4,9 @@
   "outputDirectory": ".",
   "redirects": [
     { "source": "/business", "destination": "/businesses", "permanent": true },
-    { "source": "/studio", "destination": "/individuals", "permanent": true }
+    { "source": "/studio", "destination": "/individuals", "permanent": true },
+    { "source": "/services", "destination": "/businesses", "permanent": true },
+    { "source": "/contact", "destination": "/inquire", "permanent": true }
   ],
   "headers": [
     {
