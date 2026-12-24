@@ -72,7 +72,9 @@ const server = http.createServer(async (req, res) => {
   const url = req.url || "/";
   if (url.split("?")[0] === "/api/inquiry") {
     const body = req.method === "POST" ? await readBody(req) : {};
-    const result = await handleInquiryRequest(req.method, body);
+    const result = await handleInquiryRequest(req.method, body, {
+      ip: req.socket.remoteAddress || "local",
+    });
     if (result.status === 200) {
       fs.appendFileSync(path.join(root, ".inquiry-log.jsonl"), JSON.stringify(body) + "\n");
     }

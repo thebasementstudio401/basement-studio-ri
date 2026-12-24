@@ -20,12 +20,12 @@
   }
 
   document.querySelectorAll("form.inquiry-form").forEach(function (form) {
+    var started = qs(form, '[name="form_started_at"]');
+    if (started) started.value = String(Date.now());
+
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       showStatus(form, "", "");
-
-      var honeypot = qs(form, '[name="fax_number"]');
-      if (honeypot && honeypot.value) return;
 
       if (!form.checkValidity()) {
         form.reportValidity();
@@ -36,6 +36,7 @@
       new FormData(form).forEach(function (value, key) {
         payload[key] = typeof value === "string" ? value.trim() : value;
       });
+      if (payload.form_started_at) payload.form_started_at = Number(payload.form_started_at);
 
       setBusy(form, true);
       try {
@@ -55,7 +56,7 @@
           showStatus(
             form,
             data.error ||
-              "We couldn't send this automatically. Email thebasementstudio401@gmail.com or call 401-200-8012.",
+              "We couldn't send this automatically. Please email thebasementstudio401@gmail.com or call 401-200-8012 and we'll take care of you.",
             "error"
           );
           setBusy(form, false);
@@ -65,17 +66,21 @@
         var success = form.parentElement.querySelector(".form-success");
         if (success) {
           var nameTarget = success.querySelector("[data-confirm-name]");
-          if (nameTarget) nameTarget.textContent = payload.name || "there";
+          var idTarget = success.querySelector("[data-confirm-id]");
+          var nextTarget = success.querySelector("[data-confirm-next]");
+          if (nameTarget) nameTarget.textContent = (payload.name || "there").split(" ")[0];
+          if (idTarget) idTarget.textContent = data.confirmation_id || "";
+          if (nextTarget) nextTarget.textContent = data.next_steps || "We'll reply by email.";
           form.hidden = true;
           success.hidden = false;
           success.focus();
         } else {
-          showStatus(form, "Thanks. We've got your request.", "ok");
+          showStatus(form, data.message || "Thanks. We've got your request.", "ok");
         }
       } catch (err) {
         showStatus(
           form,
-          "We couldn't send this automatically. Email thebasementstudio401@gmail.com or call 401-200-8012.",
+          "We couldn't send this automatically. Please email thebasementstudio401@gmail.com or call 401-200-8012 and we'll take care of you.",
           "error"
         );
         setBusy(form, false);
@@ -90,9 +95,28 @@
     if (requested === "events") requested = "event";
     if (requested === "studio") requested = "individual";
     var forms = document.querySelectorAll("[data-intent-form]");
+    function currentValues() {
+      var name = "";
+      var email = "";
+      forms.forEach(function (block) {
+        if (block.hidden) return;
+        var nameField = block.querySelector('[name="name"]');
+        var emailField = block.querySelector('[name="email"]');
+        if (nameField && nameField.value) name = nameField.value;
+        if (emailField && emailField.value) email = emailField.value;
+      });
+      return { name: name, email: email };
+    }
     function activate(intent) {
+      var kept = currentValues();
       forms.forEach(function (block) {
         block.hidden = block.getAttribute("data-intent-form") !== intent;
+        if (!block.hidden) {
+          var nameField = block.querySelector('[name="name"]');
+          var emailField = block.querySelector('[name="email"]');
+          if (nameField && !nameField.value && kept.name) nameField.value = kept.name;
+          if (emailField && !emailField.value && kept.email) emailField.value = kept.email;
+        }
       });
       picker.querySelectorAll("[data-intent]").forEach(function (card) {
         card.classList.toggle("active", card.getAttribute("data-intent") === intent);

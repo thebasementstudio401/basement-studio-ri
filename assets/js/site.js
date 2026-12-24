@@ -41,4 +41,13 @@
 
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = "2026";
+
+  document.querySelectorAll("input, select, textarea").forEach(function (field) {
+    field.addEventListener("focus", function () {
+      document.body.classList.add("form-focus");
+    });
+    field.addEventListener("blur", function () {
+      document.body.classList.remove("form-focus");
+    });
+  });
 })();
