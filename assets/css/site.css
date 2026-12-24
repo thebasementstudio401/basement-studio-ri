@@ -143,7 +143,6 @@ section{position:relative;}
 .event-tile{background:var(--panel);padding:20px 16px;font-family:'Anton';font-size:1rem;letter-spacing:0.02em;text-transform:uppercase;}
 
 .band{background:var(--panel);}
-.band-gold{border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);}
 .about-grid,.contact-grid,.split{display:grid;grid-template-columns:1fr;gap:36px;align-items:start;}
 @media(min-width:880px){
   .about-grid,.split{grid-template-columns:1fr 1fr;align-items:center;}

@@ -12,7 +12,6 @@ This branch is for Founder review. Do not switch DNS or deploy production until 
 | `/business` | Direct paid business services |
 | `/events` | EMOD event media |
 | `/studio` | Lifestyle and studio sessions |
-| `/business-90` | Selective quarterly cohort application |
 | `/work` | Portfolio |
 | `/inquire` | Intent picker and short forms |
 | `/api/inquiry` | Serverless inquiry endpoint |
