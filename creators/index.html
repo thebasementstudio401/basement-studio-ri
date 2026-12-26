@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="/assets/logo-dark-bg.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Basement Studio","url":"https://thebasementstudio401.com","email":"thebasementstudio401@gmail.com","telephone":"+14012008012","areaServed":["Rhode Island","Southern New England"],"sameAs":["https://www.instagram.com/thebasementstudio401/"]}
@@ -53,9 +53,9 @@
     </div>
   </div>
 </header>
-<div class="nav-drawer" id="navDrawer">
+<div class="nav-drawer" id="navDrawer" aria-label="Mobile">
     <a href="/businesses">Businesses</a>
-    <a href="/creators">Creators</a>
+    <a href="/creators" aria-current="page">Creators</a>
     <a href="/individuals">Individuals</a>
     <a href="/events">Events</a>
     <a href="/about">About</a>
@@ -64,6 +64,7 @@
 </div>
 <main id="main">
 <section class="page-hero">
+  <div class="viewfinder" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
     <p class="eyebrow">For creators · Rhode Island</p>
     <h1>Create work that feels like you.</h1>
@@ -76,28 +77,28 @@
     <p class="eyebrow">What we can create together</p>
     <h2>What are you creating?</h2>
     <div class="service-list">
-      <article class="service-item"><h3>Creator branding</h3><p class="lede">Creative direction for a look that feels like you, from portraits to the way the work is presented.</p></article>
-      <article class="service-item"><h3>Reels and short-form video</h3><p class="lede">Short videos planned and edited for the platforms you already use.</p></article>
-      <article class="service-item"><h3>Brand partnerships</h3><p class="lede">Content made for a collaboration, with a clear brief and the deliverables the partnership needs.</p></article>
+      <article class="service-item reveal"><span class="service-index">01</span><div><h3>Creator branding</h3><p class="lede">Creative direction for a look that feels like you, from portraits to the way the work is presented.</p></div></article>
+      <article class="service-item reveal"><span class="service-index">02</span><div><h3>Reels and short-form video</h3><p class="lede">Short videos planned and edited for the platforms you already use.</p></div></article>
+      <article class="service-item reveal"><span class="service-index">03</span><div><h3>Brand partnerships</h3><p class="lede">Content made for a collaboration, with a clear brief and the deliverables the partnership needs.</p></div></article>
     </div>
     <h3 style="margin-top:36px;">Your pace, your goals</h3>
     <p class="lede">Some creators want one great shoot. Others want a regular rhythm. Tell us what you're working toward and we'll suggest an approach that fits.</p>
   </div>
 </section>
 <section class="section">
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2>Make your next shoot count.</h2>
     <p class="lede">Share the platform, the look you want and the timing. We'll help shape a shoot around what you need to publish.</p>
   </div>
 </section>
 <section class="section inquiry" id="inquire">
   <div class="wrap inquiry-grid">
-    <div>
+    <div class="reveal">
       <p class="eyebrow">Start a project</p>
       <h2>Tell us what you're creating.</h2>
       <p class="lede">A short form just for creators. No account required. We'll reply by email.</p>
     </div>
-    <div><form class="inquiry-form" novalidate>
+    <div class="form-panel reveal"><form class="inquiry-form" novalidate>
         <input type="hidden" name="intent" value="creator">
         <input type="hidden" name="pipeline_tag" value="CREATOR_PARTNERSHIP">
         <input type="hidden" name="form_started_at" value="">
@@ -106,18 +107,16 @@
         <input type="hidden" name="utm_medium" data-utm="utm_medium">
         <input type="hidden" name="utm_campaign" data-utm="utm_campaign">
         <div class="hp" aria-hidden="true"><label>Fax<input type="text" name="fax_number" tabindex="-1" autocomplete="off"></label></div>
-        <div><label for="cr-name">Your name*</label><input id="cr-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="cr-email">Email*</label><input id="cr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
-        <div><label for="cr-handle">Primary platform and handle / link (optional)</label><input id="cr-handle" name="platform_handle" type="text"></div>
-        <div><label for="cr-focus">What are you looking to create or collaborate on?*</label>
-          <select id="cr-focus" name="focus" required>
+        <div class="field"><label for="cr-name">Your name*</label><input id="cr-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="cr-email">Email*</label><input id="cr-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="cr-handle">Primary platform and handle / link (optional)</label><input id="cr-handle" name="platform_handle" type="text"></div>
+        <div class="field"><label for="cr-focus">What are you looking to create or collaborate on?*</label><select id="cr-focus" name="focus" required>
             <option value="">Select one</option>
             <option>Studio rental / session</option>
             <option>Brand &amp; content collaboration</option>
             <option>Podcast / video production</option>
-          </select>
-        </div>
-        <div><label for="cr-brief">One-line note (optional)</label><textarea id="cr-brief" name="brief_timeline"></textarea></div>
+          </select></div>
+        <div class="field"><label for="cr-brief">One-line note (optional)</label><textarea id="cr-brief" name="brief_timeline"></textarea></div>
         <p class="form-help">Required fields are marked *. No account needed. We'll reply by email.</p>
         <button class="btn btn-dark btn-block" type="submit">Send creator inquiry</button>
         <p class="form-help">Prefer to talk? Email <a href="mailto:thebasementstudio401@gmail.com">thebasementstudio401@gmail.com</a> or call <a href="tel:+14012008012">401-200-8012</a>.</p>
@@ -149,7 +148,8 @@
   <text x="114" y="48" fill="#f7f6f2" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">SEMENT</text>
   <text x="80" y="64" fill="#ffd42c" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="3.4">STUDIO</text>
 </svg></a>
-      <p style="margin-top:14px;color:var(--muted);">The Basement Studio · Creative media and digital growth · Providence, Rhode Island</p>
+      <p class="foot-kicker">Rhode Island &amp; Southern New England</p>
+      <p>The Basement Studio · Creative media and digital growth for businesses, creators and everyday people.</p>
     </div>
     <div>
       <a href="/businesses">Businesses</a>

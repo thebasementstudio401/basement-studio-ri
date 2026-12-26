@@ -17,20 +17,83 @@
     btn.disabled = busy;
     btn.dataset.label = btn.dataset.label || btn.textContent;
     btn.textContent = busy ? "Sending…" : btn.dataset.label;
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+  }
+
+  function fieldMessage(field) {
+    if (field.validity.valueMissing) {
+      if (field.tagName === "SELECT") return "Please choose an option.";
+      if (field.type === "email") return "Please add your email so we can reply.";
+      return "Please complete this field.";
+    }
+    if (field.validity.typeMismatch && field.type === "email") {
+      return "Please enter a valid email address.";
+    }
+    if (field.validity.typeMismatch) return "Please check this field.";
+    return field.validationMessage || "Please check this field.";
+  }
+
+  function clearFieldError(field) {
+    field.classList.remove("is-invalid");
+    field.removeAttribute("aria-invalid");
+    var wrap = field.closest(".field") || field.parentElement;
+    var error = wrap && wrap.querySelector(".field-error");
+    if (error) error.remove();
+  }
+
+  function showFieldError(field) {
+    clearFieldError(field);
+    field.classList.add("is-invalid");
+    field.setAttribute("aria-invalid", "true");
+    var wrap = field.closest(".field") || field.parentElement;
+    if (!wrap) return;
+    var error = document.createElement("p");
+    error.className = "field-error";
+    error.id = (field.id || field.name) + "-error";
+    error.textContent = fieldMessage(field);
+    field.setAttribute("aria-describedby", error.id);
+    wrap.appendChild(error);
+  }
+
+  function validateForm(form) {
+    var firstInvalid = null;
+    form.querySelectorAll("input, select, textarea").forEach(function (field) {
+      if (field.type === "hidden" || field.closest(".hp")) return;
+      clearFieldError(field);
+      if (!field.checkValidity()) {
+        showFieldError(field);
+        if (!firstInvalid) firstInvalid = field;
+      }
+    });
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+    return true;
   }
 
   document.querySelectorAll("form.inquiry-form").forEach(function (form) {
     var started = qs(form, '[name="form_started_at"]');
     if (started) started.value = String(Date.now());
 
+    form.querySelectorAll("input, select, textarea").forEach(function (field) {
+      field.addEventListener("input", function () {
+        if (field.classList.contains("is-invalid") && field.checkValidity()) {
+          clearFieldError(field);
+        }
+      });
+      field.addEventListener("blur", function () {
+        if (field.value || field.required) {
+          if (!field.checkValidity()) showFieldError(field);
+        }
+      });
+    });
+
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       showStatus(form, "", "");
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
+      if (!validateForm(form)) return;
 
       var payload = {};
       new FormData(form).forEach(function (value, key) {
